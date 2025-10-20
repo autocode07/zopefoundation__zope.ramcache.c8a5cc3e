@@ -225,7 +225,7 @@ class Storage(object):
     def _invalidate_queued(self):
         while self._invalidate_queue:
             obj, key = self._invalidate_queue.pop()
-            self.invalidate(obj, key)
+            self._do_invalidate(obj, key)
 
     def invalidate(self, ob, key=None):
         """Drop the cached values.
