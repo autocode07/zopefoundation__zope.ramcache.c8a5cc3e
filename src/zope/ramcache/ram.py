@@ -41,7 +41,7 @@ cache_id_writelock = Lock()
 
 
 @implementer(IRAMCache, IContained)
-class RAMCache(Persistent):
+class RAMCache():
     """The design of this class is heavily based on RAMCacheManager in Zope2.
 
     The idea behind the `RAMCache` is that it should be shared between threads,
