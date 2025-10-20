@@ -277,8 +277,8 @@ class Storage(object):
 
             if len(keys) > self.maxEntries:
                 def getKey(item):
-                    ob, key = item
-                    return data[ob][key][2]
+                    """TODO: Implement this function"""
+                    pass
                 keys.sort(key=getKey)
 
                 ob, key = keys[self.maxEntries]
