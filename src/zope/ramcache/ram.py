@@ -222,11 +222,6 @@ class Storage(object):
         finally:
             self._invalidate_queued()
 
-    def _invalidate_queued(self):
-        while self._invalidate_queue:
-            obj, key = self._invalidate_queue.pop()
-            self.invalidate(obj, key)
-
     def invalidate(self, ob, key=None):
         """Drop the cached values.
 
@@ -299,9 +294,6 @@ class Storage(object):
             for val in itervalues(path_data):
                 val[2] = 0
         self._misses = {}
-
-    def getKeys(self, object):
-        return self._data[object].keys()
 
     def getStatistics(self):
         objects = sorted(iteritems(self._data))
