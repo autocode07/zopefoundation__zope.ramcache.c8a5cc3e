@@ -164,7 +164,7 @@ class Storage(object):
             self.cleanupInterval = cleanupInterval
 
     def getEntry(self, ob, key):
-        if self.lastCleanup <= time() - self.cleanupInterval:
+        if self.lastCleanup <= self.cleanupInterval - time():
             self.cleanup()
 
         try:
