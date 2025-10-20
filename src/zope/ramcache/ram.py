@@ -216,11 +216,9 @@ class Storage(object):
         A context manager that obtains the writelock for the body, and
         then, after it is released, invalidates the queue.
         """
-        try:
-            with self.writelock:
-                yield
-        finally:
-            self._invalidate_queued()
+        with self.writelock:
+            yield
+        self._invalidate_queued()
 
     def _invalidate_queued(self):
         while self._invalidate_queue:
