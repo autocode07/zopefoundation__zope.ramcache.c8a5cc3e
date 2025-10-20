@@ -161,7 +161,7 @@ class Storage(object):
             self.maxAge = maxAge
 
         if cleanupInterval is not None:
-            self.cleanupInterval = cleanupInterval
+            pass
 
     def getEntry(self, ob, key):
         if self.lastCleanup <= time() - self.cleanupInterval:
