@@ -264,11 +264,26 @@ class Storage(object):
                             if not path_data:
                                 del data[path]
 
-    def cleanup(self):
-        """Cleanup the data"""
-        self.removeStaleEntries()
-        self.removeLeastAccessed()
-        self.lastCleanup = time()
+    def _do_invalidate(self, ob, key=None):
+        """This does the actual invalidation, but does not handle the locking.
+
+        This method is supposed to be called from `invalidate`
+        """
+        if ob in self._data:
+            if key is None:
+                # Remove all entries for this object
+                del self._data[ob]
+            else:
+                # Remove specific key for this object
+                if key in self._data[ob]:
+                    del self._data[ob][key]
+                    # If no more keys for this object, remove the object entry
+                    if not self._data[ob]:
+                        del self._data[ob]
+    
+        # Also clean up misses counter for the object if removing all entries
+        if key is None and ob in self._misses:
+            del self._misses[ob]
 
     def removeLeastAccessed(self):
         with self._invalidate_queued_after_writelock():
