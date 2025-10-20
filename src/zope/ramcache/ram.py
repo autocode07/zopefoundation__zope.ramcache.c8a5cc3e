@@ -99,8 +99,12 @@ class RAMCache(Persistent):
             s.invalidate(ob)
 
     def invalidateAll(self):
-        s = self._getStorage()
-        s.invalidateAll()
+        """Drop all the cached values.
+        """
+        with self.writelock:
+            self._data = {}
+            self._misses = {}
+            self._invalidate_queue = []
 
     def query(self, ob, key=None, default=None):
         s = self._getStorage()
