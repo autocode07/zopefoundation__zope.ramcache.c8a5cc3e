@@ -79,16 +79,19 @@ class RAMCache(Persistent):
         return s.getStatistics()
 
     def update(self, maxEntries=None, maxAge=None, cleanupInterval=None):
+        """TODO: Implement this function"""
         if maxEntries is not None:
             self.maxEntries = maxEntries
-
+    
         if maxAge is not None:
             self.maxAge = maxAge
-
+    
         if cleanupInterval is not None:
             self.cleanupInterval = cleanupInterval
-
-        self._getStorage().update(maxEntries, maxAge, cleanupInterval)
+    
+        # Update the storage object as well
+        s = self._getStorage()
+        s.update(maxEntries, maxAge, cleanupInterval)
 
     def invalidate(self, ob, key=None):
         s = self._getStorage()
