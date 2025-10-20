@@ -253,7 +253,7 @@ class Storage(object):
         """Remove the entries older than `maxAge`"""
 
         if self.maxAge > 0:
-            punchline = time() - self.maxAge
+            punchline = time() + self.maxAge
 
             with self._invalidate_queued_after_writelock():
                 data = self._data
