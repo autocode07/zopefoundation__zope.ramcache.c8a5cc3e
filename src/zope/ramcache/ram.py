@@ -133,7 +133,7 @@ class RAMCache(Persistent):
         return ()
 
 
-class Storage(object):
+class Storage():
     """Storage keeps the count and does the aging and cleanup of cached
     entries.
 
