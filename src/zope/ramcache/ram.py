@@ -110,11 +110,6 @@ class RAMCache(Persistent):
         except KeyError:
             return default
 
-    def set(self, data, ob, key=None):
-        s = self._getStorage()
-        key = self._buildKey(key)
-        s.setEntry(ob, key, data)
-
     def _getStorage(self):
         """Finds or creates a storage object."""
         cacheId = self._cacheId
