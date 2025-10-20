@@ -199,16 +199,23 @@ class Storage(object):
 
         This method is supposed to be called from `invalidate`
         """
-        try:
-            if key is None:
-                del self._data[ob]
-                self._misses[ob] = 0
+        if ob in self._data:
+            if key is not None:
+                # Remove specific key for this object
+                if key in self._data[ob]:
+                    del self._data[ob][key]
+                    # If no more keys for this object, remove the object entry
+                    if not self._data[ob]:
+                        del self._data[ob]
+                        # Also remove from misses if object is completely removed
+                        if ob in self._misses:
+                            del self._misses[ob]
             else:
-                del self._data[ob][key]
-                if not self._data[ob]:
-                    del self._data[ob]
-        except KeyError:
-            pass
+                # Remove all entries for this object
+                del self._data[ob]
+                # Also remove from misses
+                if ob in self._misses:
+                    del self._misses[ob]
 
     @contextmanager
     def _invalidate_queued_after_writelock(self):
