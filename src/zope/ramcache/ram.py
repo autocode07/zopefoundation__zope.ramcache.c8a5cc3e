@@ -228,18 +228,12 @@ class Storage(object):
             self.invalidate(obj, key)
 
     def invalidate(self, ob, key=None):
-        """Drop the cached values.
-
-        Drop all the values for an object if no key is provided or
-        just one entry if the key is provided.
-        """
-        if self.writelock.acquire(0):
-            try:
-                self._do_invalidate(ob, key)
-            finally:
-                self.writelock.release()
+        s = self._getStorage()
+        if key:
+            key = self._buildKey(key)
+            s.invalidate(ob, key)
         else:
-            self._invalidate_queue.append((ob, key))
+            s.invalidate(ob)
 
     def invalidateAll(self):
         """Drop all the cached values.
