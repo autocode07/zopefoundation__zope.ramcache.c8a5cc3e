@@ -186,14 +186,6 @@ class Storage(object):
         if self.lastCleanup <= time() - self.cleanupInterval:
             self.cleanup()
 
-        with self._invalidate_queued_after_writelock():
-            if ob not in self._data:
-                self._data[ob] = {}
-
-            timestamp = time()
-            # [data, ctime, access count]
-            self._data[ob][key] = [value, timestamp, 0]
-
     def _do_invalidate(self, ob, key=None):
         """This does the actual invalidation, but does not handle the locking.
 
